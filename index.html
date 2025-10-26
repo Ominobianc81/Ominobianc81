@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcolo Flessione Deviata Travi in Legno Lamellare - NTC2018/EC5</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calcolo Flessione Deviata - Travi in Legno Lamellare</h1>
+            <p class="subtitle">Verifica secondo NTC2018, Eurocodice 5 e CNR DT 206</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sezione Input -->
+            <section class="card">
+                <h2>📊 Dati di Input</h2>
+
+                <!-- Geometria Sezione -->
+                <div class="input-group">
+                    <h3>Geometria della Sezione</h3>
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="base">Base b (mm)</label>
+                            <input type="number" id="base" value="120" step="1" min="1">
+                        </div>
+                        <div class="input-field">
+                            <label for="altezza">Altezza h (mm)</label>
+                            <input type="number" id="altezza" value="300" step="1" min="1">
+                        </div>
+                        <div class="input-field">
+                            <label for="lunghezza">Lunghezza L (m)</label>
+                            <input type="number" id="lunghezza" value="5.0" step="0.1" min="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sollecitazioni -->
+                <div class="input-group">
+                    <h3>Sollecitazioni di Calcolo</h3>
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="My">Momento My (kNm) - Asse forte</label>
+                            <input type="number" id="My" value="15.0" step="0.1">
+                            <small>Momento attorno asse y (flessione su h)</small>
+                        </div>
+                        <div class="input-field">
+                            <label for="Mz">Momento Mz (kNm) - Asse debole</label>
+                            <input type="number" id="Mz" value="3.0" step="0.1">
+                            <small>Momento attorno asse z (flessione su b)</small>
+                        </div>
+                        <div class="input-field">
+                            <label for="N">Sforzo Normale N (kN)</label>
+                            <input type="number" id="N" value="0" step="0.1">
+                            <small>Positivo se trazione</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Materiale -->
+                <div class="input-group">
+                    <h3>Materiale - Legno Lamellare</h3>
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="classeResistenza">Classe di Resistenza</label>
+                            <select id="classeResistenza">
+                                <option value="GL20h">GL20h</option>
+                                <option value="GL20c">GL20c</option>
+                                <option value="GL22h">GL22h</option>
+                                <option value="GL22c">GL22c</option>
+                                <option value="GL24h" selected>GL24h</option>
+                                <option value="GL24c">GL24c</option>
+                                <option value="GL26h">GL26h</option>
+                                <option value="GL26c">GL26c</option>
+                                <option value="GL28h">GL28h</option>
+                                <option value="GL28c">GL28c</option>
+                                <option value="GL30h">GL30h</option>
+                                <option value="GL30c">GL30c</option>
+                                <option value="GL32h">GL32h</option>
+                                <option value="GL32c">GL32c</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coefficienti di Sicurezza e Fattori -->
+                <div class="input-group">
+                    <h3>Parametri Normativi NTC2018/EC5</h3>
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="classeServizio">Classe di Servizio</label>
+                            <select id="classeServizio">
+                                <option value="1">Classe 1 (U% ≤ 12%)</option>
+                                <option value="2" selected>Classe 2 (12% < U% ≤ 20%)</option>
+                                <option value="3">Classe 3 (U% > 20%)</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="classeDurata">Classe di Durata del Carico</label>
+                            <select id="classeDurata">
+                                <option value="permanente">Permanente</option>
+                                <option value="lunga_durata">Lunga durata</option>
+                                <option value="media_durata" selected>Media durata</option>
+                                <option value="breve_durata">Breve durata</option>
+                                <option value="istantanea">Istantanea</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label for="gammaM">γM - Coeff. parziale materiale</label>
+                            <input type="number" id="gammaM" value="1.45" step="0.01" min="1.0">
+                            <small>NTC2018: γM = 1.45 per legno lamellare</small>
+                        </div>
+                        <div class="input-field">
+                            <label for="kdef">k<sub>def</sub> - Deformazione differita</label>
+                            <input type="number" id="kdef" value="0.80" step="0.01" min="0">
+                            <small>Dipende da classe di servizio</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pulsante Calcola -->
+                <div class="button-container">
+                    <button id="btnCalcola" class="btn-primary">🔧 Esegui Verifica</button>
+                    <button id="btnReset" class="btn-secondary">🔄 Reset</button>
+                </div>
+            </section>
+
+            <!-- Sezione Output -->
+            <section class="card results-section" id="resultsSection" style="display: none;">
+                <h2>📋 Risultati della Verifica</h2>
+
+                <div id="resultsContent"></div>
+
+                <div class="button-container">
+                    <button id="btnStampa" class="btn-secondary">🖨️ Stampa Report</button>
+                    <button id="btnEsporta" class="btn-secondary">💾 Esporta PDF</button>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Applicazione per calcolo strutturale conforme a NTC2018, Eurocodice 5 (EN 1995-1-1) e CNR DT 206</p>
+            <p><strong>⚠️ Attenzione:</strong> Questo strumento è a scopo indicativo. Le verifiche strutturali devono essere eseguite da professionisti abilitati.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
