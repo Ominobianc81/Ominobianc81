@@ -3,150 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calcolo Flessione Deviata Travi in Legno Lamellare - NTC2018/EC5</title>
+    <title>Studio Ingegneria Sensi | Progettazione Strutturale</title>
+    <meta name="description" content="Studio di ingegneria specializzato in progettazione strutturale, calcolo strutturale, verifiche sismiche e consulenza tecnica professionale.">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Calcolo Flessione Deviata - Travi in Legno Lamellare</h1>
-            <p class="subtitle">Verifica secondo NTC2018, Eurocodice 5 e CNR DT 206</p>
-        </header>
-
-        <div class="main-content">
-            <!-- Sezione Input -->
-            <section class="card">
-                <h2>📊 Dati di Input</h2>
-
-                <!-- Geometria Sezione -->
-                <div class="input-group">
-                    <h3>Geometria della Sezione</h3>
-                    <div class="input-row">
-                        <div class="input-field">
-                            <label for="base">Base b (mm)</label>
-                            <input type="number" id="base" value="120" step="1" min="1">
-                        </div>
-                        <div class="input-field">
-                            <label for="altezza">Altezza h (mm)</label>
-                            <input type="number" id="altezza" value="300" step="1" min="1">
-                        </div>
-                        <div class="input-field">
-                            <label for="lunghezza">Lunghezza L (m)</label>
-                            <input type="number" id="lunghezza" value="5.0" step="0.1" min="0.1">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sollecitazioni -->
-                <div class="input-group">
-                    <h3>Sollecitazioni di Calcolo</h3>
-                    <div class="input-row">
-                        <div class="input-field">
-                            <label for="My">Momento My (kNm) - Asse forte</label>
-                            <input type="number" id="My" value="15.0" step="0.1">
-                            <small>Momento attorno asse y (flessione su h)</small>
-                        </div>
-                        <div class="input-field">
-                            <label for="Mz">Momento Mz (kNm) - Asse debole</label>
-                            <input type="number" id="Mz" value="3.0" step="0.1">
-                            <small>Momento attorno asse z (flessione su b)</small>
-                        </div>
-                        <div class="input-field">
-                            <label for="N">Sforzo Normale N (kN)</label>
-                            <input type="number" id="N" value="0" step="0.1">
-                            <small>Positivo se trazione</small>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Materiale -->
-                <div class="input-group">
-                    <h3>Materiale - Legno Lamellare</h3>
-                    <div class="input-row">
-                        <div class="input-field">
-                            <label for="classeResistenza">Classe di Resistenza</label>
-                            <select id="classeResistenza">
-                                <option value="GL20h">GL20h</option>
-                                <option value="GL20c">GL20c</option>
-                                <option value="GL22h">GL22h</option>
-                                <option value="GL22c">GL22c</option>
-                                <option value="GL24h" selected>GL24h</option>
-                                <option value="GL24c">GL24c</option>
-                                <option value="GL26h">GL26h</option>
-                                <option value="GL26c">GL26c</option>
-                                <option value="GL28h">GL28h</option>
-                                <option value="GL28c">GL28c</option>
-                                <option value="GL30h">GL30h</option>
-                                <option value="GL30c">GL30c</option>
-                                <option value="GL32h">GL32h</option>
-                                <option value="GL32c">GL32c</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Coefficienti di Sicurezza e Fattori -->
-                <div class="input-group">
-                    <h3>Parametri Normativi NTC2018/EC5</h3>
-                    <div class="input-row">
-                        <div class="input-field">
-                            <label for="classeServizio">Classe di Servizio</label>
-                            <select id="classeServizio">
-                                <option value="1">Classe 1 (U% ≤ 12%)</option>
-                                <option value="2" selected>Classe 2 (12% < U% ≤ 20%)</option>
-                                <option value="3">Classe 3 (U% > 20%)</option>
-                            </select>
-                        </div>
-                        <div class="input-field">
-                            <label for="classeDurata">Classe di Durata del Carico</label>
-                            <select id="classeDurata">
-                                <option value="permanente">Permanente</option>
-                                <option value="lunga_durata">Lunga durata</option>
-                                <option value="media_durata" selected>Media durata</option>
-                                <option value="breve_durata">Breve durata</option>
-                                <option value="istantanea">Istantanea</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="input-row">
-                        <div class="input-field">
-                            <label for="gammaM">γM - Coeff. parziale materiale</label>
-                            <input type="number" id="gammaM" value="1.45" step="0.01" min="1.0">
-                            <small>NTC2018: γM = 1.45 per legno lamellare</small>
-                        </div>
-                        <div class="input-field">
-                            <label for="kdef">k<sub>def</sub> - Deformazione differita</label>
-                            <input type="number" id="kdef" value="0.80" step="0.01" min="0">
-                            <small>Dipende da classe di servizio</small>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pulsante Calcola -->
-                <div class="button-container">
-                    <button id="btnCalcola" class="btn-primary">🔧 Esegui Verifica</button>
-                    <button id="btnReset" class="btn-secondary">🔄 Reset</button>
-                </div>
-            </section>
-
-            <!-- Sezione Output -->
-            <section class="card results-section" id="resultsSection" style="display: none;">
-                <h2>📋 Risultati della Verifica</h2>
-
-                <div id="resultsContent"></div>
-
-                <div class="button-container">
-                    <button id="btnStampa" class="btn-secondary">🖨️ Stampa Report</button>
-                    <button id="btnEsporta" class="btn-secondary">💾 Esporta PDF</button>
-                </div>
-            </section>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">Studio Ingegneria <strong>Sensi</strong></span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#servizi" class="nav-link">Servizi</a></li>
+                <li><a href="#chi-siamo" class="nav-link">Chi Siamo</a></li>
+                <li><a href="#progetti" class="nav-link">Progetti</a></li>
+                <li><a href="#strumenti" class="nav-link">Strumenti</a></li>
+                <li><a href="#contatti" class="nav-link btn-contact">Contatti</a></li>
+            </ul>
         </div>
+    </nav>
 
-        <footer>
-            <p>Applicazione per calcolo strutturale conforme a NTC2018, Eurocodice 5 (EN 1995-1-1) e CNR DT 206</p>
-            <p><strong>⚠️ Attenzione:</strong> Questo strumento è a scopo indicativo. Le verifiche strutturali devono essere eseguite da professionisti abilitati.</p>
-        </footer>
-    </div>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Progettazione Strutturale <span class="highlight">di Eccellenza</span></h1>
+                <p class="hero-subtitle">Ingegneria strutturale con passione, precisione e innovazione. Dal concept alla realizzazione, trasformiamo le tue idee in strutture sicure e durature.</p>
+                <div class="hero-buttons">
+                    <a href="#servizi" class="btn btn-primary">Scopri i Servizi</a>
+                    <a href="#contatti" class="btn btn-secondary">Richiedi Consulenza</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Anni di Esperienza</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Progetti Completati</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Soddisfazione Clienti</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servizi" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">I Nostri Servizi</h2>
+                <p class="section-subtitle">Soluzioni complete per ogni esigenza strutturale</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Progettazione Strutturale</h3>
+                    <p class="service-description">Progettazione completa di strutture in c.a., acciaio, legno e muratura per edifici residenziali, commerciali e industriali.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Verifiche Sismiche</h3>
+                    <p class="service-description">Analisi di vulnerabilità sismica e progettazione di interventi di adeguamento e miglioramento sismico secondo NTC2018.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Calcolo Strutturale</h3>
+                    <p class="service-description">Calcoli e verifiche strutturali con software certificati, relazioni di calcolo dettagliate e tavole esecutive.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Diagnosi Strutturale</h3>
+                    <p class="service-description">Indagini e rilievi su strutture esistenti, prove sui materiali e valutazione dello stato di conservazione.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Modellazione BIM</h3>
+                    <p class="service-description">Modellazione tridimensionale avanzata per coordinamento progettuale e ottimizzazione dei processi costruttivi.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Consulenza Tecnica</h3>
+                    <p class="service-description">Supporto tecnico-specialistico, perizie, pareri tecnici e direzione lavori strutturali.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="chi-siamo" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">Chi Siamo</h2>
+                    <p class="about-description">
+                        <strong>Studio Ingegneria Sensi</strong> è uno studio tecnico specializzato in progettazione strutturale, con sede nel cuore dell'Italia.
+                        Da oltre 15 anni offriamo servizi di ingegneria di qualità, coniugando esperienza consolidata e innovazione tecnologica.
+                    </p>
+                    <p class="about-description">
+                        Il nostro team di ingegneri strutturisti altamente qualificati si dedica con passione alla realizzazione di progetti
+                        sicuri, efficienti e sostenibili, seguendo le più rigorose normative tecniche nazionali ed europee.
+                    </p>
+                    <div class="about-values">
+                        <div class="value-item">
+                            <h4>Competenza</h4>
+                            <p>Ingegneri esperti e formazione continua</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>Innovazione</h4>
+                            <p>Software all'avanguardia e tecnologie BIM</p>
+                        </div>
+                        <div class="value-item">
+                            <h4>Affidabilità</h4>
+                            <p>Rispetto dei tempi e qualità garantita</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="progetti" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Progetti in Evidenza</h2>
+                <p class="section-subtitle">Alcuni dei nostri lavori più significativi</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <span class="project-category">Residenziale</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Edificio Residenziale Multipiano</h3>
+                        <p class="project-description">Progettazione strutturale completa di edificio residenziale di 6 piani in c.a., con verifica sismica in zona 2.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <span class="project-category">Industriale</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Capannone Industriale</h3>
+                        <p class="project-description">Struttura prefabbricata in c.a. per complesso industriale con luci di 20m e copertura in legno lamellare.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <span class="project-category">Restauro</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Recupero Edificio Storico</h3>
+                        <p class="project-description">Miglioramento sismico di palazzo storico del '700 con tecniche conservative e materiali compatibili.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="strumenti" class="tools">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Strumenti di Calcolo</h2>
+                <p class="section-subtitle">Applicazioni web professionali per calcoli strutturali</p>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="tool-title">Calcolo Flessione Deviata</h3>
+                    <p class="tool-description">Applicazione per la verifica a flessione deviata di travi in legno lamellare secondo NTC2018 e Eurocodice 5.</p>
+                    <ul class="tool-features">
+                        <li>Verifica secondo EC5 § 6.2.3</li>
+                        <li>Database classi GL20-GL32</li>
+                        <li>Report dettagliato stampabile</li>
+                        <li>Conforme a NTC2018</li>
+                    </ul>
+                    <a href="calcolo-flessione.html" class="btn btn-tool">Apri Strumento</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contatti" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2 class="section-title">Contattaci</h2>
+                    <p class="contact-description">Hai un progetto in mente? Siamo qui per aiutarti a realizzarlo. Contattaci per una consulenza gratuita.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Indirizzo</h4>
+                                <p>Via Roma 123<br>00100 Roma, Italia</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Telefono</h4>
+                                <p>+39 06 1234567<br>+39 333 1234567</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>info@studio-sensi.it<br>progetti@studio-sensi.it</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Orari</h4>
+                                <p>Lun-Ven: 9:00 - 18:00<br>Su appuntamento</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nome e Cognome</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefono</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Oggetto</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Seleziona...</option>
+                                <option value="consulenza">Richiesta Consulenza</option>
+                                <option value="preventivo">Richiesta Preventivo</option>
+                                <option value="informazioni">Richiesta Informazioni</option>
+                                <option value="altro">Altro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Messaggio</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit">Invia Messaggio</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 class="footer-title">Studio Ingegneria Sensi</h3>
+                    <p class="footer-text">Progettazione strutturale di eccellenza dal 2010. Esperienza, competenza e innovazione al servizio delle tue costruzioni.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-subtitle">Servizi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#servizi">Progettazione Strutturale</a></li>
+                        <li><a href="#servizi">Verifiche Sismiche</a></li>
+                        <li><a href="#servizi">Calcolo Strutturale</a></li>
+                        <li><a href="#servizi">Consulenza Tecnica</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-subtitle">Link Utili</h4>
+                    <ul class="footer-links">
+                        <li><a href="#chi-siamo">Chi Siamo</a></li>
+                        <li><a href="#progetti">Progetti</a></li>
+                        <li><a href="#strumenti">Strumenti</a></li>
+                        <li><a href="#contatti">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-subtitle">Info Legali</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Note Legali</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Studio Ingegneria Sensi. Tutti i diritti riservati. | P.IVA 12345678901</p>
+            </div>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
